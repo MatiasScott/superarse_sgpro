@@ -144,7 +144,7 @@
                                         <i class="fas fa-file-pdf text-blue-600 text-xl"></i>
                                         <span class="text-sm text-gray-700 font-medium">Archivo actual disponible</span>
                                     </div>
-                                    <a href="<?php echo BASE_PATH . htmlspecialchars($unitPortfolio['docencia_path']); ?>" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center space-x-2">
+                                    <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($unitPortfolio['docencia_path']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center space-x-2">
                                         <span>Ver archivo</span>
                                         <i class="fas fa-external-link-alt"></i>
                                     </a>
@@ -170,7 +170,7 @@
                                         <i class="fas fa-file-pdf text-green-600 text-xl"></i>
                                         <span class="text-sm text-gray-700 font-medium">Archivo actual disponible</span>
                                     </div>
-                                    <a href="<?php echo BASE_PATH . htmlspecialchars($unitPortfolio['practicas_path']); ?>" target="_blank" class="text-green-600 hover:text-green-800 font-semibold text-sm flex items-center space-x-2">
+                                    <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($unitPortfolio['practicas_path']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="text-green-600 hover:text-green-800 font-semibold text-sm flex items-center space-x-2">
                                         <span>Ver archivo</span>
                                         <i class="fas fa-external-link-alt"></i>
                                     </a>
@@ -196,7 +196,7 @@
                                         <i class="fas fa-file-pdf text-purple-600 text-xl"></i>
                                         <span class="text-sm text-gray-700 font-medium">Archivo actual disponible</span>
                                     </div>
-                                    <a href="<?php echo BASE_PATH . htmlspecialchars($unitPortfolio['titulacion_path']); ?>" target="_blank" class="text-purple-600 hover:text-purple-800 font-semibold text-sm flex items-center space-x-2">
+                                    <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($unitPortfolio['titulacion_path']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="text-purple-600 hover:text-purple-800 font-semibold text-sm flex items-center space-x-2">
                                         <span>Ver archivo</span>
                                         <i class="fas fa-external-link-alt"></i>
                                     </a>

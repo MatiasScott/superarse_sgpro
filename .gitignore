@@ -6,3 +6,10 @@
 .env.local
 .env
 /MANUAL/
+
+# Configuracion y datos persistentes de produccion
+/.env.local
+/storage/permissions/
+/docker-compose.production.yml
+/docker-compose.rollback.yml
+*.bak_*

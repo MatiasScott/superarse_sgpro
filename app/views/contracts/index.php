@@ -199,7 +199,7 @@
                                     </td>
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                         <?php if (!empty($contract['document_path'])): ?>
-                                            <a href="<?php echo BASE_PATH . '/' . htmlspecialchars($contract['document_path']); ?>" target="_blank" class="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-3 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200">
+                                            <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($contract['document_path']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold px-3 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200">
                                                 <i class="fas fa-file-pdf"></i>
                                                 <span>Ver Documento</span>
                                                 <i class="fas fa-external-link-alt text-xs"></i>

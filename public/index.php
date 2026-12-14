@@ -5,6 +5,7 @@
 require_once __DIR__ . '/../app/config/config.php';
 require_once __DIR__ . '/../app/core/Router.php';
 require_once __DIR__ . '/../app/helpers/CsrfHelper.php';
+require_once __DIR__ . '/../app/helpers/UploadUrlHelper.php';
 
 // Carga la clase de conexión a la base de datos
 require_once __DIR__ . '/../app/core/Database.php';

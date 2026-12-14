@@ -116,7 +116,7 @@
                                         <p class="text-xs text-gray-500">Contrato firmado y aprobado</p>
                                     </div>
                                 </div>
-                                <a href="<?php echo BASE_PATH . htmlspecialchars($contract['document_path']); ?>" target="_blank" 
+                                <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($contract['document_path']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank"
                                    class="inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition duration-200">
                                     <i class="fas fa-eye mr-2"></i>
                                     Ver Documento

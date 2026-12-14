@@ -13,6 +13,25 @@ services:
       - ./.env.local:/var/www/html/.env.local:ro
       - ./public/uploads:/var/www/html/public/uploads
 
+      - type: bind
+        source: ./storage/permissions/permissions.json
+        target: /var/www/html/app/config/permissions.json
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./storage/permissions/permissions_history.jsonl
+        target: /var/www/html/app/config/permissions_history.jsonl
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ./apache-uploads-security.conf
+        target: /etc/apache2/conf-enabled/zz-uploads-security.conf
+        read_only: true
+        bind:
+          create_host_path: false
+
     ports:
       - "8085:80"
 

@@ -255,15 +255,10 @@
                                     </td>
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                         <?php
-                                            $initialFileUrl = $evaluation['initial_file_path'] ?? '';
-                                            $signedFileUrl = $evaluation['signed_file_path'] ?? '';
 
-                                            if (!empty($initialFileUrl) && strpos($initialFileUrl, '/public/uploads/evaluations/') !== false) {
-                                                $initialFileUrl = rtrim(BASE_PATH, '/') . '/uploads/evaluations/' . basename($initialFileUrl);
-                                            }
-                                            if (!empty($signedFileUrl) && strpos($signedFileUrl, '/public/uploads/evaluations/') !== false) {
-                                                $signedFileUrl = rtrim(BASE_PATH, '/') . '/uploads/evaluations/' . basename($signedFileUrl);
-                                            }
+
+                                            $initialFileUrl = UploadUrlHelper::url($evaluation['initial_file_path'] ?? '');
+                                            $signedFileUrl = UploadUrlHelper::url($evaluation['signed_file_path'] ?? '');
                                         ?>
                                         <div class="flex flex-col space-y-1">
                                             <?php if (!empty($initialFileUrl)): ?>

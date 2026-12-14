@@ -294,53 +294,8 @@
                         
                         <div class="space-y-3">
                             <?php
-                                $basePathPrefix = rtrim(BASE_PATH, '/');
-                                $normalizeEvaluationFileUrl = static function ($url) use ($basePathPrefix) {
-                                    if (empty($url)) {
-                                        return '';
-                                    }
-
-                                    $url = trim((string)$url);
-                                    $url = str_replace('\\\\', '/', $url);
-                                    $url = str_replace('\\', '/', $url);
-
-                                    // Si ya es absoluta (http/https), se respeta.
-                                    if (preg_match('#^https?://#i', $url)) {
-                                        return $url;
-                                    }
-
-                                    // Quitar prefijos relativos comunes.
-                                    if (strpos($url, './') === 0) {
-                                        $url = substr($url, 2);
-                                    }
-
-                                    // Rutas antiguas con /public/uploads/... o /landing_sgpro/public/uploads/...
-                                    if (strpos($url, '/public/uploads/evaluations/') !== false) {
-                                        return $basePathPrefix . '/uploads/evaluations/' . basename($url);
-                                    }
-
-                                    // Ruta sin slash inicial: public/uploads/evaluations/...
-                                    if (strpos($url, 'public/uploads/evaluations/') === 0) {
-                                        return $basePathPrefix . '/uploads/evaluations/' . basename($url);
-                                    }
-
-                                    // Ruta relativa uploads/evaluations/... -> convertir a absoluta con BASE_PATH.
-                                    if (strpos($url, 'uploads/evaluations/') === 0) {
-                                        return $basePathPrefix . '/' . $url;
-                                    }
-
-                                    // Cualquier ruta iniciando en /uploads/... -> prefijar BASE_PATH.
-                                    if (strpos($url, '/uploads/evaluations/') === 0) {
-                                        return $basePathPrefix . $url;
-                                    }
-
-                                    return $url;
-                                };
-
-                                $initialFileUrl = $evaluation['initial_file_path'] ?? '';
-                                $signedFileUrl = $evaluation['signed_file_path'] ?? '';
-                                $initialFileUrl = $normalizeEvaluationFileUrl($initialFileUrl);
-                                $signedFileUrl = $normalizeEvaluationFileUrl($signedFileUrl);
+                                $initialFileUrl = UploadUrlHelper::url($evaluation['initial_file_path'] ?? '');
+                                $signedFileUrl = UploadUrlHelper::url($evaluation['signed_file_path'] ?? '');
                             ?>
                             <?php if (!empty($initialFileUrl)): ?>
                                 <div class="flex items-center space-x-3 bg-white rounded-lg p-3 border border-blue-200 hover:shadow-md transition-shadow">
