@@ -398,7 +398,7 @@
                                                         <?php endif; ?>
                                                     </span>
                                                 </div>
-                                                <a href="<?php echo BASE_PATH . htmlspecialchars($file); ?>" target="_blank" class="text-blue-600 hover:text-blue-800 text-xs font-semibold flex items-center space-x-1">
+                                                <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($file), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="text-blue-600 hover:text-blue-800 text-xs font-semibold flex items-center space-x-1">
                                                     <span>Ver</span>
                                                     <i class="fas fa-external-link-alt text-xs"></i>
                                                 </a>
@@ -486,7 +486,7 @@
                                                         <?php endif; ?>
                                                     </span>
                                                 </div>
-                                                <a href="<?php echo BASE_PATH . htmlspecialchars($file); ?>" target="_blank" class="text-green-600 hover:text-green-800 text-xs font-semibold flex items-center space-x-1">
+                                                <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($file), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="text-green-600 hover:text-green-800 text-xs font-semibold flex items-center space-x-1">
                                                     <span>Ver</span>
                                                     <i class="fas fa-external-link-alt text-xs"></i>
                                                 </a>
@@ -574,7 +574,7 @@
                                                         <?php endif; ?>
                                                     </span>
                                                 </div>
-                                                <a href="<?php echo BASE_PATH . htmlspecialchars($file); ?>" target="_blank" class="text-purple-600 hover:text-purple-800 text-xs font-semibold flex items-center space-x-1">
+                                                <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($file), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" class="text-purple-600 hover:text-purple-800 text-xs font-semibold flex items-center space-x-1">
                                                     <span>Ver</span>
                                                     <i class="fas fa-external-link-alt text-xs"></i>
                                                 </a>

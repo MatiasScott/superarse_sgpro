@@ -10,3 +10,10 @@ public/uploads/*
 
 Dockerfile.bak*
 *.log
+
+*.bak_*
+
+# Datos persistentes y configuraciones locales
+storage/permissions/
+docker-compose.production.yml
+docker-compose.rollback.yml

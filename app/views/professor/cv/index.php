@@ -240,7 +240,7 @@
                         <div>
                             <label class="block text-gray-700 text-xs font-semibold mb-1" for="photo">Fotografía:</label>
                             <?php if (!empty($professorCv['photo_path'])): ?>
-                                <img src="<?php echo htmlspecialchars(BASE_PATH . str_replace('/public', '', $professorCv['photo_path'])); ?>"
+                                <img src="<?php echo htmlspecialchars(UploadUrlHelper::url($professorCv['photo_path']), ENT_QUOTES, 'UTF-8'); ?>"
                                     alt="Foto de perfil"
                                     class="mb-2 w-20 h-20 object-cover rounded-lg shadow-sm border-2 border-gray-200">
                             <?php endif; ?>
@@ -298,7 +298,7 @@
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><?php echo htmlspecialchars($education['senescyt_register']); ?></td>
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                         <?php if (!empty($education['archivo_pdf'])): ?>
-                                            <a href="<?php echo htmlspecialchars(BASE_PATH . $education['archivo_pdf'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ver PDF</a>
+                                            <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($education['archivo_pdf']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ver PDF</a>
                                         <?php else: ?>
                                             Sin archivo
                                         <?php endif; ?>
@@ -378,7 +378,7 @@
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><?php echo htmlspecialchars($exp['subjects']); ?></td>
                                      <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                         <?php if (!empty($exp['archivo_pdf'])): ?>
-                                            <a href="<?php echo htmlspecialchars(BASE_PATH . $exp ['archivo_pdf'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ver PDF</a>
+                                            <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($exp['archivo_pdf']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ver PDF</a>
                                         <?php else: ?>
                                             Sin archivo
                                         <?php endif; ?>
@@ -604,7 +604,7 @@
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm"><?php echo htmlspecialchars($presentation['presentation']); ?></td>
                                     <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
                                         <?php if (!empty($presentation['archivo_pdf'])): ?>
-                                            <a href="<?php echo htmlspecialchars(BASE_PATH . $presentation['archivo_pdf'], ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ver PDF</a>
+                                            <a href="<?php echo htmlspecialchars(UploadUrlHelper::url($presentation['archivo_pdf']), ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Ver PDF</a>
                                         <?php else: ?>
                                             Sin archivo
                                         <?php endif; ?>

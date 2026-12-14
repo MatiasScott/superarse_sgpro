@@ -67,14 +67,41 @@ class ContractController
             $status = $_POST['status'] ?? 'Activo';
             $documentPath = null;
 
-            if (isset($_FILES['document']) && $_FILES['document']['error'] === UPLOAD_ERR_OK) {
-                $uploadDir = 'uploads/contracts/';
-                $fileName = uniqid() . '_' . basename($_FILES['document']['name']);
-                $documentPath = $uploadDir . $fileName;
-                if (!is_dir($uploadDir)) {
-                    mkdir($uploadDir, 0777, true);
+            try {
+                if (isset($_FILES['document'])
+                    && $_FILES['document']['error'] !== UPLOAD_ERR_NO_FILE
+                    && $_FILES['document']['error'] !== UPLOAD_ERR_OK) {
+                    throw new RuntimeException('La carga del documento falló.');
                 }
-                move_uploaded_file($_FILES['document']['tmp_name'], $documentPath);
+
+                if (isset($_FILES['document']) && $_FILES['document']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = __DIR__ . '/../../public/uploads/contracts/';
+
+                if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755, true)) {
+                    throw new RuntimeException('No se pudo crear el directorio de contratos.');
+                }
+
+                $extension = strtolower(pathinfo($_FILES['document']['name'], PATHINFO_EXTENSION));
+                $allowedExtensions = ['pdf', 'doc', 'docx'];
+
+                if (!in_array($extension, $allowedExtensions, true)) {
+                    throw new RuntimeException('Formato de contrato no permitido.');
+                }
+
+                $fileName = bin2hex(random_bytes(16)) . '.' . $extension;
+                $destPath = $uploadDir . $fileName;
+
+                if (!move_uploaded_file($_FILES['document']['tmp_name'], $destPath)) {
+                    throw new RuntimeException('No se pudo guardar el documento del contrato.');
+                }
+
+                $documentPath = '/uploads/contracts/' . $fileName;
+            }
+            } catch (RuntimeException $e) {
+                error_log('Error al cargar contrato: ' . $e->getMessage());
+                http_response_code(500);
+                echo 'No se pudo guardar el documento. Inténtalo nuevamente.';
+                return;
             }
 
             if ($this->contractModel->create($professorId, $paoId, $startDate, $endDate, $status, $documentPath)) {
